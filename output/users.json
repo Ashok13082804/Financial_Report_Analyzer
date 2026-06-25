@@ -1,0 +1,20 @@
+{
+  "cfo@antigravity.ai": {
+    "password": "password123",
+    "mfa_secret": "123456",
+    "role": "cfo",
+    "name": "Alex Mercier"
+  },
+  "cfo@finsight.ai": {
+    "password": "password123",
+    "mfa_secret": "123456",
+    "role": "cfo",
+    "name": "Alex Mercier"
+  },
+  "chandhini@gmail.com": {
+    "password": "Chandhu@0307",
+    "mfa_secret": "030708",
+    "role": "admin",
+    "name": "Chandhini"
+  }
+}

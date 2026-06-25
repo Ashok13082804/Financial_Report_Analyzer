@@ -1,0 +1,198 @@
+{
+  "filename": "demo_apextech_2025.xlsx",
+  "type": "excel",
+  "company_name": "ApexTech SaaS Ltd",
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "data": {
+    "revenue": {
+      "2023": 8500000.0,
+      "2024": 10800000.0,
+      "2025": 14200000.0
+    },
+    "net_income": {
+      "2023": 1350000.0,
+      "2024": 1950000.0,
+      "2025": 2840000.0
+    },
+    "operating_income": {
+      "2023": 2100000.0,
+      "2024": 2900000.0,
+      "2025": 4100000.0
+    },
+    "total_assets": {
+      "2023": 9500000.0,
+      "2024": 12400000.0,
+      "2025": 15800000.0
+    },
+    "total_equity": {
+      "2023": 5200000.0,
+      "2024": 6900000.0,
+      "2025": 9200000.0
+    },
+    "total_liabilities": {
+      "2023": 4300000.0,
+      "2024": 5500000.0,
+      "2025": 6600000.0
+    },
+    "current_assets": {
+      "2023": 3800000.0,
+      "2024": 5200000.0,
+      "2025": 6800000.0
+    },
+    "current_liabilities": {
+      "2023": 2100000.0,
+      "2024": 2600000.0,
+      "2025": 3000000.0
+    },
+    "total_debt": {
+      "2023": 2000000.0,
+      "2024": 2400000.0,
+      "2025": 2500000.0
+    },
+    "cash_balance": {
+      "2023": 1500000.0,
+      "2024": 2200000.0,
+      "2025": 3100000.0
+    },
+    "inventory": {
+      "2023": 800000.0,
+      "2024": 1100000.0,
+      "2025": 1200000.0
+    },
+    "receivables": {
+      "2023": 1100000.0,
+      "2024": 1400000.0,
+      "2025": 1800000.0
+    },
+    "depreciation": {
+      "2023": 400000.0,
+      "2024": 500000.0,
+      "2025": 650000.0
+    },
+    "interest_expense": {
+      "2023": 120000.0,
+      "2024": 150000.0,
+      "2025": 180000.0
+    },
+    "cash_flow_ops": {
+      "2023": 1650000.0,
+      "2024": 2350000.0,
+      "2025": 3280000.0
+    },
+    "cash_flow_inv": {
+      "2023": -760000.0,
+      "2024": -980000.0,
+      "2025": -1250000.0
+    },
+    "cash_flow_fin": {
+      "2023": -390000.0,
+      "2024": -670000.0,
+      "2025": -1030000.0
+    }
+  },
+  "text": "ApexTech SaaS Ltd annual financial filing context. Showing robust 24% revenue expansion and stable 18% margins due to subscription growth. Operating cash flow rose to $3.28M in 2025.",
+  "kpis": {
+    "2023": {
+      "revenue": 8500000.0,
+      "net_income": 1350000.0,
+      "ebitda": 2500000.0,
+      "net_profit_margin": 15.88,
+      "roe": 25.96,
+      "roa": 14.21,
+      "current_ratio": 1.81,
+      "quick_ratio": 1.43,
+      "debt_to_equity": 0.38,
+      "working_capital": 1700000.0,
+      "eps": 0.14
+    },
+    "2024": {
+      "revenue": 10800000.0,
+      "net_income": 1950000.0,
+      "ebitda": 3400000.0,
+      "net_profit_margin": 18.06,
+      "roe": 28.26,
+      "roa": 15.73,
+      "current_ratio": 2.0,
+      "quick_ratio": 1.58,
+      "debt_to_equity": 0.35,
+      "working_capital": 2600000.0,
+      "eps": 0.2
+    },
+    "2025": {
+      "revenue": 14200000.0,
+      "net_income": 2840000.0,
+      "ebitda": 4750000.0,
+      "net_profit_margin": 20.0,
+      "roe": 30.87,
+      "roa": 17.97,
+      "current_ratio": 2.27,
+      "quick_ratio": 1.87,
+      "debt_to_equity": 0.27,
+      "working_capital": 3800000.0,
+      "eps": 0.28
+    }
+  },
+  "risk_analysis": {
+    "stability_score": 100,
+    "alerts": [
+      {
+        "severity": "info",
+        "category": "High Growth",
+        "message": "Rapid revenue expansion of 31.5% YoY detected."
+      }
+    ],
+    "altman_z": {
+      "score": 3.2,
+      "zone": "Safe Zone",
+      "risk_level": "Low Risk",
+      "color": "#10b981",
+      "x1": 0.241,
+      "x2": 0.233,
+      "x3": 0.259,
+      "x4": 1.394,
+      "x5": 0.899
+    }
+  },
+  "predictions": [
+    {
+      "year": 2026,
+      "revenue": 18356361.66,
+      "net_income": 3671272.33,
+      "total_assets": 20424684.1,
+      "total_equity": 11892854.03,
+      "total_liabilities": 8531830.07,
+      "cash_flow_ops": 4240061.0,
+      "roe": 30.87,
+      "roa": 17.97,
+      "net_profit_margin": 20.0
+    },
+    {
+      "year": 2027,
+      "revenue": 23729296.71,
+      "net_income": 4745859.34,
+      "total_assets": 26403020.28,
+      "total_equity": 15373910.54,
+      "total_liabilities": 11029109.74,
+      "cash_flow_ops": 5481133.32,
+      "roe": 30.87,
+      "roa": 17.97,
+      "net_profit_margin": 20.0
+    },
+    {
+      "year": 2028,
+      "revenue": 30674898.04,
+      "net_income": 6134979.61,
+      "total_assets": 34131224.58,
+      "total_equity": 19873877.6,
+      "total_liabilities": 14257346.98,
+      "cash_flow_ops": 7085469.41,
+      "roe": 30.87,
+      "roa": 17.97,
+      "net_profit_margin": 20.0
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Deck & Board Meeting Slide Presentation</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --border-dark: #334155;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Slide layout */
+        .slide {
+            width: 297mm;
+            height: 210mm;
+            margin: 20px auto;
+            padding: 40px;
+            box-sizing: border-box;
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            page-break-after: always;
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-dark);
+            padding-bottom: 15px;
+        }
+
+        .slide-header h2 {
+            margin: 0;
+            color: var(--accent-cyan);
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slide-header .logo {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--text-primary);
+        }
+
+        .slide-header .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .slide-content {
+            flex-grow: 1;
+            padding: 30px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-dark);
+            padding-top: 15px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        /* Elements styles */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        .title-slide h1 {
+            font-size: 48px;
+            margin: 0 0 10px 0;
+            background: linear-gradient(to right, #38bdf8, #06b6d4, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .title-slide h3 {
+            font-size: 24px;
+            color: var(--text-secondary);
+            margin: 0 0 30px 0;
+            font-weight: 400;
+        }
+
+        .title-slide .metadata {
+            margin-top: 40px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .metric-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-dark);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .bullet-points {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .bullet-points li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .bullet-points li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-dark);
+            font-size: 14px;
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-cyan);
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Print media styles */
+        @media print {
+            body {
+                background-color: #ffffff;
+                color: #000000;
+            }
+            .slide {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 30px;
+                border: none;
+                background-color: #ffffff;
+                box-shadow: none;
+                color: #000000;
+            }
+            .print-btn {
+                display: none;
+            }
+            :root {
+                --card-dark: #ffffff;
+                --border-dark: #dddddd;
+                --text-primary: #000000;
+                --text-secondary: #555555;
+            }
+            .slide-header h2 {
+                color: #0c4a6e;
+            }
+            .slide-header .logo {
+                color: #000000;
+            }
+            th {
+                background-color: #f1f5f9;
+                color: #0c4a6e;
+            }
+            .bullet-points li {
+                color: #000000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Print Presentation / Save PDF
+    </button>
+
+    <!-- Slide 1: Title Slide -->
+    <div class="slide title-slide">
+        <div>
+            <h1>BOARD OF DIRECTORS MEETING</h1>
+            <h3>Financial Performance &amp; Analytics Review</h3>
+            <p style="font-size: 20px; color: var(--accent-cyan); font-weight: 600;">{{ report.company_name }}</p>
+        </div>
+        <div class="metadata">
+            <p><strong>Document:</strong> Financial Evaluation Brief (Filing: {{ report.filename }})</p>
+            <p><strong>Security Level:</strong> RESTRICTED - Board and Executive View Only</p>
+            <p><strong>Platform:</strong> Powered by FinSight AI Engine</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Executive Summary & Health -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Executive Brief &amp; Financial Health</h2>
+            <div class="logo">FINSIGHT<span>.AI</span></div>
+        </div>
+        <div class="slide-content grid-2">
+            <div>
+                <h3>Platform Health Score: <span style="color: var(--accent-cyan)">{{ report.risk_analysis.stability_score }}/100</span></h3>
+                <p style="font-size: 16px; line-height: 1.6; color: var(--text-secondary);">
+                    The health score is derived from operational liquidity metrics, capital solvency checks, asset productivity ratios, and operating cash flow buffers.
+                </p>
+                <ul class="bullet-points">
+                    <li><strong>Bankruptcy Estimation:</strong> Altman Z-Score indicates a <strong>{{ report.risk_analysis.altman_z.risk_level }}</strong> status (Score: {{ report.risk_analysis.altman_z.score }}).</li>
+                    <li><strong>Solvency Zone:</strong> Capital structures rank in the <strong>{{ report.risk_analysis.altman_z.zone }}</strong>.</li>
+                    <li><strong>Liquidity Buffer:</strong> Short term liquidity is marked by a current ratio of {{ report.kpis[report.years[-1]|string].current_ratio }}.</li>
+                </ul>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: center;">
+                <div class="metric-card">
+                    <div class="metric-label">Stability Index</div>
+                    <div class="metric-value" style="color: var(--accent-cyan)">{{ report.risk_analysis.stability_score }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Altman Z-Score</div>
+                    <div class="metric-value" style="color: {{ report.risk_analysis.altman_z.color }}">{{ report.risk_analysis.altman_z.score }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Debt-to-Equity</div>
+                    <div class="metric-value">{{ report.kpis[report.years[-1]|string].debt_to_equity }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Net Profit Margin</div>
+                    <div class="metric-value">{{ report.kpis[report.years[-1]|string].net_profit_margin }}%</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Confidential - {{ report.company_name }}</span>
+            <span>Slide 2</span>
+        </div>
+    </div>
+
+    <!-- Slide 3: Historical Highlights -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Historical Statement Highlights</h2>
+            <div class="logo">FINSIGHT<span>.AI</span></div>
+        </div>
+        <div class="slide-content">
+            <h3>Three-Year Comparative Performance Summary</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Financial Line Item</th>
+                        {% for yr in report.years %}
+                        <th>FY {{ yr }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Revenue</strong></td>
+                        {% for yr in report.years %}
+                        <td>${{ report.data.revenue[yr|string]|round|int|max(0) }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>Gross Operating Income (EBIT)</td>
+                        {% for yr in report.years %}
+                        <td>${{ report.data.operating_income[yr|string]|round|int }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td><strong>Net Income</strong></td>
+                        {% for yr in report.years %}
+                        <td>${{ report.data.net_income[yr|string]|round|int }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>Total Assets</td>
+                        {% for yr in report.years %}
+                        <td>${{ report.data.total_assets[yr|string]|round|int }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>Total Shareholders' Equity</td>
+                        {% for yr in report.years %}
+                        <td>${{ report.data.total_equity[yr|string]|round|int }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td><strong>Operating Cash Flow</strong></td>
+                        {% for yr in report.years %}
+                        <td>${{ report.data.cash_flow_ops[yr|string]|round|int }}</td>
+                        {% endfor %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="slide-footer">
+            <span>Values in USD ($). Round numbers.</span>
+            <span>Slide 3</span>
+        </div>
+    </div>
+
+    <!-- Slide 4: Forecast Projections -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Three-Year Predictive Forecasts</h2>
+            <div class="logo">FINSIGHT<span>.AI</span></div>
+        </div>
+        <div class="slide-content grid-2">
+            <div>
+                <h3>Revenue &amp; Net Margin Extrapolations</h3>
+                <p style="font-size: 16px; line-height: 1.6; color: var(--text-secondary);">
+                    Projections are modeled via linear trends fitted against historical growth, adjusted for margin expansion constraints.
+                </p>
+                <ul class="bullet-points">
+                    <li><strong>Revenue Trend:</strong> Expected growth compound profile based on historical results.</li>
+                    <li><strong>Solvency Projection:</strong> Capital buffers scale linearly assuming stable equity retention rates.</li>
+                    <li><strong>Target ROE:</strong> Forecasted ROE maintains a healthy profile of {{ report.predictions[0].roe }}% to {{ report.predictions[2].roe }}%.</li>
+                </ul>
+            </div>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Year (Proj.)</th>
+                            <th>Revenue</th>
+                            <th>Net Income</th>
+                            <th>Proj. ROE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in report.predictions %}
+                        <tr>
+                            <td><strong>{{ p.year }}</strong></td>
+                            <td>${{ p.revenue|round|int }}</td>
+                            <td>${{ p.net_income|round|int }}</td>
+                            <td>{{ p.roe }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Forecast modeling results. Projections are subject to business changes.</span>
+            <span>Slide 4</span>
+        </div>
+    </div>
+
+    <!-- Slide 5: Risk Audit Findings -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Risk Identification &amp; Recommendations</h2>
+            <div class="logo">FINSIGHT<span>.AI</span></div>
+        </div>
+        <div class="slide-content">
+            <h3>Automated Risk Engine Alerts Summary</h3>
+            <ul class="bullet-points" style="margin-top: 15px;">
+                {% if report.risk_analysis.alerts %}
+                    {% for alert in report.risk_analysis.alerts[:4] %}
+                    <li>
+                        <strong>{{ alert.category }} ({{ alert.severity|upper }}):</strong> 
+                        {{ alert.message }}
+                    </li>
+                    {% endfor %}
+                {% else %}
+                    <li><strong>Regulatory and Operational Auditing:</strong> No critical anomalies, budget overruns, or leverage alerts detected. Solvency position is robust.</li>
+                    <li><strong>Cash Burn Analysis:</strong> Operating cash flow is positive and correlates strongly with net margins.</li>
+                {% endif %}
+            </ul>
+        </div>
+        <div class="slide-footer">
+            <span>Risk Intelligence Engine - Board Summary Reports</span>
+            <span>Slide 5</span>
+        </div>
+    </div>
+
+</body>
+</html>

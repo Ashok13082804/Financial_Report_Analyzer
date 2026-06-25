@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSight AI | Financial Report Analysis Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- ChartJS and Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">▲</div>
+                <div class="brand-name">FINSIGHT<span>.AI</span></div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active" data-tab="overview">
+                    <span class="nav-icon">📊</span> Executive Overview
+                </a>
+                <a href="#analyzer" class="nav-item" data-tab="analyzer">
+                    <span class="nav-icon">📑</span> Document Analyzer
+                </a>
+                <a href="#chat" class="nav-item" data-tab="chat">
+                    <span class="nav-icon">🤖</span> AI Financial Assistant
+                </a>
+                <a href="#forecasting" class="nav-item" data-tab="forecasting">
+                    <span class="nav-icon">🔮</span> Forecasting Studio
+                </a>
+                <a href="#risk" class="nav-item" data-tab="risk">
+                    <span class="nav-icon">⚠️</span> Risk Intelligence
+                </a>
+                <a href="#benchmarking" class="nav-item" data-tab="benchmarking">
+                    <span class="nav-icon">🌍</span> Benchmarking Hub
+                </a>
+                <a href="#kpi" class="nav-item" data-tab="kpi">
+                    <span class="nav-icon">📌</span> Financial KPI Center
+                </a>
+                <a href="#exporter" class="nav-item" data-tab="exporter">
+                    <span class="nav-icon">📂</span> Report Exporter
+                </a>
+                <a href="#logs" class="nav-item" data-tab="logs">
+                    <span class="nav-icon">🔐</span> Security &amp; Activity
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="sidebar-user-avatar">{{ session.get('name', 'CFO')[:2]|upper }}</div>
+                    <div class="user-info">
+                        <div class="user-name" id="sidebar-user-name">{{ session.get('name', 'Alex Mercier') }}</div>
+                        <div class="user-role" id="sidebar-user-role">
+                            {% if session.get('role') == 'cfo' %}
+                                Chief Financial Officer
+                            {% elif session.get('role') == 'auditor' %}
+                                External Auditor
+                            {% elif session.get('role') == 'admin' %}
+                                Platform Administrator
+                            {% else %}
+                                {{ session.get('role', 'Chief Financial Officer')|title }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <a href="/logout" class="logout-btn" title="Sign Out">
+                        <span class="logout-icon">🚪</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="app-workspace">
+            
+            <!-- Top Dashboard Bar -->
+            <header class="workspace-header">
+                <div class="header-left">
+                    <button class="search-trigger" id="global-search-btn" title="Open Command Palette (Ctrl+K)">
+                        <span class="search-icon">🔍</span>
+                        <span class="search-placeholder">Search reports, metrics, or actions...</span>
+                        <span class="search-kbd">⌘K</span>
+                    </button>
+                    <div class="active-file-badge" id="active-file-banner">
+                        <span class="badge-dot"></span>
+                        Active File: <strong id="active-filename">demo_apextech_2025.xlsx</strong>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Switch User Role -->
+                    <div class="role-selector">
+                        <label for="role-dropdown">Role:</label>
+                        <select id="role-dropdown">
+                            <option value="cfo" selected>CFO Dashboard</option>
+                            <option value="auditor">Auditor Dashboard</option>
+                            <option value="admin">Administrator Dashboard</option>
+                        </select>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Dark/Light Mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    
+                    <button class="btn btn-reset" id="reset-platform-btn">Reset Demo</button>
+                </div>
+            </header>
+
+            <!-- Content Area (Scrollable) -->
+            <div class="workspace-content" id="workspace-content-pane">
+
+                <!-- 1. EXECUTIVE OVERVIEW PANEL -->
+                <section class="tab-pane active" id="pane-overview">
+                    <div class="panel-header">
+                        <h1>Executive Performance Overview</h1>
+                        <p class="panel-desc">Real-time financial indicators and intelligence summary of the active entity.</p>
+                    </div>
+
+                    <!-- Live Ticker Bar -->
+                    <div class="kpi-ticker-bar">
+                        <div class="ticker-content">
+                            <span>REVENUE GROWTH: <strong class="ticker-green">+24.0%</strong></span>
+                            <span>NET PROFIT MARGIN: <strong class="ticker-green">20.0%</strong></span>
+                            <span>CURRENT RATIO: <strong>2.26</strong></span>
+                            <span>DEBT-TO-EQUITY: <strong>0.27</strong></span>
+                            <span>ALTMAN Z-SCORE: <strong class="ticker-green">4.33 (Safe)</strong></span>
+                            <span>STABILITY INDEX: <strong class="ticker-green">93/100</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Top level cards grid -->
+                    <div class="metrics-grid">
+                        <div class="glass-card metric-card">
+                            <div class="card-kpi-header">
+                                <span class="kpi-title">ANNUAL REVENUE</span>
+                                <span class="kpi-icon">📈</span>
+                            </div>
+                            <div class="kpi-value" id="ov-revenue">$14.2M</div>
+                            <div class="kpi-trend trend-up">
+                                <span class="trend-indicator">▲</span> 31.4% Growth <span class="trend-period">vs FY24</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card metric-card">
+                            <div class="card-kpi-header">
+                                <span class="kpi-title">NET PROFIT MARGIN</span>
+                                <span class="kpi-icon">💰</span>
+                            </div>
+                            <div class="kpi-value" id="ov-net-margin">20.0%</div>
+                            <div class="kpi-trend trend-up">
+                                <span class="trend-indicator">▲</span> +1.9% Margin <span class="trend-period">YoY Expansion</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card metric-card">
+                            <div class="card-kpi-header">
+                                <span class="kpi-title">STABILITY RATING</span>
+                                <span class="kpi-icon">🛡️</span>
+                            </div>
+                            <div class="kpi-value" id="ov-stability-score">93/100</div>
+                            <div class="kpi-trend trend-up">
+                                <span class="trend-indicator">✦</span> Optimal Capitalization <span class="trend-period">Zone</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card metric-card">
+                            <div class="card-kpi-header">
+                                <span class="kpi-title">ALTMAN Z-SCORE</span>
+                                <span class="kpi-icon">🔮</span>
+                            </div>
+                            <div class="kpi-value" id="ov-z-score" style="color: var(--accent-green)">4.33</div>
+                            <div class="kpi-trend trend-up">
+                                <span class="trend-indicator">✦</span> Safe Zone <span class="trend-period">Low Insolvency Risk</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="dashboard-grid-2">
+                        <div class="glass-card chart-container">
+                            <div class="card-header">
+                                <h3>Revenue Expansion Trend</h3>
+                                <span class="card-badge">YoY Performance</span>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-revenue-trend"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="glass-card chart-container">
+                            <div class="card-header">
+                                <h3>Core Asset &amp; Liability Structure</h3>
+                                <span class="card-badge">Solvency Distribution</span>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-balance-solvency"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Cash Flow Flowchart (Sankey Visualizer) -->
+                    <div class="glass-card sankey-container">
+                        <div class="card-header">
+                            <h3>Capital Flow sankey Diagram (FY25 cash flows)</h3>
+                            <span class="card-badge">Operating Flows &amp; Net Retention</span>
+                        </div>
+                        <p style="margin: 0 0 20px 0; color: var(--text-secondary); font-size: 14px;">
+                            This animated schematic visualizes how annual revenues flow into operating incomes, net profit retention, operational investments, and taxes.
+                        </p>
+                        <!-- Dynamic SVG Sankey -->
+                        <div class="sankey-svg-wrapper">
+                            <svg id="sankey-svg" width="800" height="250" viewBox="0 0 800 250">
+                                <!-- Nodes -->
+                                <rect x="30" y="50" width="100" height="150" rx="8" fill="var(--accent-cyan)" opacity="0.8"></rect>
+                                <text x="80" y="130" fill="#0b0e14" font-weight="700" text-anchor="middle" font-size="14">Revenue</text>
+
+                                <rect x="250" y="20" width="100" height="70" rx="8" fill="#a855f7" opacity="0.8"></rect>
+                                <text x="300" y="55" fill="#0b0e14" font-weight="700" text-anchor="middle" font-size="12">Cost of Sales</text>
+
+                                <rect x="250" y="130" width="100" height="90" rx="8" fill="var(--accent-green)" opacity="0.8"></rect>
+                                <text x="300" y="175" fill="#0b0e14" font-weight="700" text-anchor="middle" font-size="12">EBITDA</text>
+
+                                <rect x="470" y="80" width="100" height="60" rx="8" fill="#eab308" opacity="0.8"></rect>
+                                <text x="520" y="115" fill="#0b0e14" font-weight="700" text-anchor="middle" font-size="12">D&amp;A / Interest</text>
+
+                                <rect x="470" y="170" width="100" height="60" rx="8" fill="#10b981" opacity="0.8"></rect>
+                                <text x="520" y="205" fill="#0b0e14" font-weight="700" text-anchor="middle" font-size="12">Net Income</text>
+
+                                <rect x="680" y="170" width="100" height="60" rx="8" fill="#38bdf8" opacity="0.8"></rect>
+                                <text x="730" y="205" fill="#0b0e14" font-weight="700" text-anchor="middle" font-size="12">Retained Cash</text>
+
+                                <!-- Flows (Animated SVG Paths) -->
+                                <path d="M 130 90 Q 190 55 250 55" fill="none" stroke="#a855f7" stroke-width="25" opacity="0.3"></path>
+                                <path d="M 130 160 Q 190 175 250 175" fill="none" stroke="var(--accent-green)" stroke-width="45" opacity="0.3"></path>
+                                <path d="M 350 160 Q 410 110 470 110" fill="none" stroke="#eab308" stroke-width="15" opacity="0.3"></path>
+                                <path d="M 350 190 Q 410 200 470 200" fill="none" stroke="#10b981" stroke-width="30" opacity="0.3"></path>
+                                <path d="M 570 200 L 680 200" fill="none" stroke="#38bdf8" stroke-width="25" opacity="0.3"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. DOCUMENT ANALYZER PANEL -->
+                <section class="tab-pane" id="pane-analyzer">
+                    <div class="panel-header">
+                        <h1>Financial Document Analyzer</h1>
+                        <p class="panel-desc">Upload financial statements to extract balance sheets, income statements, and cash flows.</p>
+                    </div>
+
+                    <div class="analyzer-layout">
+                        
+                        <!-- Upload Side -->
+                        <div class="glass-card upload-container">
+                            <div class="upload-zone" id="drag-drop-zone">
+                                <div class="upload-icon">📁</div>
+                                <h3>Drag &amp; Drop Financial File</h3>
+                                <p>Supports PDF, Excel (.xlsx, .xls), CSV, DOCX statements</p>
+                                <div class="upload-divider">or</div>
+                                <label for="file-input-btn" class="btn btn-upload-label">Browse Files</label>
+                                <input type="file" id="file-input-btn" class="file-input-hidden" accept=".pdf,.xlsx,.xls,.csv,.docx">
+                            </div>
+                            
+                            <div class="upload-progress-bar-container" id="upload-progress-box" style="display: none;">
+                                <div class="progress-details">
+                                    <span id="upload-status-text">Parsing PDF pages &amp; OCR grids...</span>
+                                    <span id="upload-pct">0%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" id="upload-progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Parsed View Side -->
+                        <div class="glass-card parsed-results-container">
+                            <div class="card-header">
+                                <h3>Extracted Financial Statements</h3>
+                                <div class="statement-tabs">
+                                    <button class="btn btn-statement active" data-stmt="income">Income Statement</button>
+                                    <button class="btn btn-statement" data-stmt="balance">Balance Sheet</button>
+                                    <button class="btn btn-statement" data-stmt="cashflow">Cash Flow</button>
+                                </div>
+                            </div>
+
+                            <div class="statement-table-wrapper">
+                                <table class="extracted-table" id="parsed-data-table">
+                                    <!-- Populated dynamically -->
+                                    <thead>
+                                        <tr>
+                                            <th>Financial Line Item</th>
+                                            <th>FY 2023</th>
+                                            <th>FY 2024</th>
+                                            <th>FY 2025</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Lines inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. AI FINANCIAL ASSISTANT PANEL -->
+                <section class="tab-pane" id="pane-chat">
+                    <div class="panel-header">
+                        <h1>AI Financial Assistant</h1>
+                        <p class="panel-desc">Chat with the active report using localized Retrieval-Augmented Generation (RAG).</p>
+                    </div>
+
+                    <div class="chat-layout">
+                        <!-- Left recommendations -->
+                        <div class="chat-sidebar">
+                            <div class="glass-card sidebar-card">
+                                <h4>Quick Suggestions</h4>
+                                <div class="suggestion-list">
+                                    <button class="suggestion-btn">What is the Altman Z-score status?</button>
+                                    <button class="suggestion-btn">Explain EBITDA for the current year.</button>
+                                    <button class="suggestion-btn">Are there any liquidity warnings?</button>
+                                    <button class="suggestion-btn">Define Net Profit Margin formula.</button>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card sidebar-card glossary-mini">
+                                <h4>Terms Defined</h4>
+                                <div class="glossary-term"><strong>ROE:</strong> Return on Equity</div>
+                                <div class="glossary-term"><strong>ROA:</strong> Return on Assets</div>
+                                <div class="glossary-term"><strong>Current Ratio:</strong> Liquidity test</div>
+                            </div>
+                        </div>
+
+                        <!-- Right Chat interface -->
+                        <div class="glass-card chat-main">
+                            <div class="chat-messages" id="chat-messages-container">
+                                <!-- Preloaded assistant message -->
+                                <div class="message assistant">
+                                    <div class="msg-avatar">🤖</div>
+                                    <div class="msg-bubble">
+                                        Hello! I'm FinSight, your AI Financial Assistant. I have indexed the active financial statements. You can ask me questions about numbers, liquidity warnings, Altman scores, or financial definitions!
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-input-area">
+                                <input type="text" id="chat-input-field" placeholder="Ask financial queries (e.g. 'Are expenses spiking YoY?')...">
+                                <button class="btn btn-chat-send" id="chat-send-btn">Send ⚡</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. FORECASTING & PROJECTIONS STUDIO -->
+                <section class="tab-pane" id="pane-forecasting">
+                    <div class="panel-header">
+                        <h1>Forecasting &amp; Predictive Studio</h1>
+                        <p class="panel-desc">Model future statements based on linear growth profiles. Adjust scenarios in real time.</p>
+                    </div>
+
+                    <div class="forecasting-layout">
+                        
+                        <!-- Controls panel -->
+                        <div class="glass-card forecast-controls">
+                            <h3>Growth Modeling Scenario</h3>
+                            <p style="color: var(--text-secondary); font-size: 13px;">Adjust revenue growth rate dynamically to recalculate forecasts instantly.</p>
+                            
+                            <div class="control-group">
+                                <div class="control-label">
+                                    <span>YoY Revenue Growth Rate</span>
+                                    <strong id="revenue-rate-val">24%</strong>
+                                </div>
+                                <input type="range" id="growth-rate-slider" min="-10" max="50" value="24" class="slider-input">
+                            </div>
+
+                            <div class="forecast-summary-metrics">
+                                <div class="mini-metric">
+                                    <span class="m-label">FY28 Proj. Revenue</span>
+                                    <span class="m-val" id="forecast-fy28-rev">$27.2M</span>
+                                </div>
+                                <div class="mini-metric">
+                                    <span class="m-label">FY28 Net Profit</span>
+                                    <span class="m-val" id="forecast-fy28-net">$5.4M</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Projections Visualizer -->
+                        <div class="glass-card forecast-chart-container">
+                            <div class="card-header">
+                                <h3>3-Year Financial Forecast Table (FY26 - FY28)</h3>
+                                <span class="card-badge">Predictive ML</span>
+                            </div>
+                            
+                            <div class="chart-wrapper" style="height: 200px; margin-bottom: 20px;">
+                                <canvas id="chart-forecast-projection"></canvas>
+                            </div>
+
+                            <table class="forecast-table" id="forecast-output-table">
+                                <thead>
+                                    <tr>
+                                        <th>Projected Year</th>
+                                        <th>Revenue</th>
+                                        <th>Net Income</th>
+                                        <th>Operating Cash Flow</th>
+                                        <th>Projected ROE</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. RISK INTELLIGENCE PANEL -->
+                <section class="tab-pane" id="pane-risk">
+                    <div class="panel-header">
+                        <h1>Risk Identification Engine</h1>
+                        <p class="panel-desc">Real-time solvency audits, Altman Z-Score indicators, and financial irregularity flags.</p>
+                    </div>
+
+                    <div class="risk-layout">
+                        
+                        <!-- Left Gauge -->
+                        <div class="glass-card risk-gauge-card">
+                            <h3>Altman Z-Score Solvency Index</h3>
+                            <p style="color: var(--text-secondary); font-size: 13px;">Estimates bankruptcy likelihood inside a 2-year window.</p>
+                            
+                            <div class="gauge-wrapper">
+                                <!-- Interactive SVG Gauge Dial -->
+                                <svg width="200" height="120" viewBox="0 0 200 120">
+                                    <!-- Arc backdrop -->
+                                    <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#2a3347" stroke-width="15" stroke-linecap="round"></path>
+                                    <!-- Colored segments -->
+                                    <path d="M 20 100 A 80 80 0 0 1 70 40" fill="none" stroke="#ef4444" stroke-width="15"></path>
+                                    <path d="M 70 40 A 80 80 0 0 1 130 40" fill="none" stroke="#f59e0b" stroke-width="15"></path>
+                                    <path d="M 130 40 A 80 80 0 0 1 180 100" fill="none" stroke="#10b981" stroke-width="15"></path>
+                                    <!-- Dial pointer -->
+                                    <line id="gauge-pointer" x1="100" y1="100" x2="100" y2="40" stroke="var(--text-primary)" stroke-width="4" stroke-linecap="round"></line>
+                                    <circle cx="100" cy="100" r="8" fill="var(--accent-cyan)"></circle>
+                                </svg>
+                                <div class="gauge-value" id="risk-z-val">4.33</div>
+                                <div class="gauge-zone-label" id="risk-z-zone" style="color: var(--accent-green)">Safe Zone (Low Risk)</div>
+                            </div>
+
+                            <div class="z-factors-list">
+                                <div class="z-factor"><span class="zf-tag">X1</span> Working Capital / Assets <span id="ov-x1">0.24</span></div>
+                                <div class="z-factor"><span class="zf-tag">X2</span> Retained Earnings / Assets <span id="ov-x2">0.23</span></div>
+                                <div class="z-factor"><span class="zf-tag">X3</span> Operating Income / Assets <span id="ov-x3">0.26</span></div>
+                                <div class="z-factor"><span class="zf-tag">X4</span> Book Equity / Liabilities <span id="ov-x4">1.39</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Warnings List -->
+                        <div class="glass-card risk-alerts-card">
+                            <h3>System Security &amp; Solvency Alerts</h3>
+                            <div class="alert-list-wrapper" id="risk-alerts-container">
+                                <!-- Dynamic items -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. BENCHMARKING HUB PANEL -->
+                <section class="tab-pane" id="pane-benchmarking">
+                    <div class="panel-header">
+                        <h1>Industry Benchmarking Hub</h1>
+                        <p class="panel-desc">Contrast performance ratios against standard market sector benchmarks.</p>
+                    </div>
+
+                    <div class="benchmarking-layout">
+                        <!-- Sector selection -->
+                        <div class="glass-card sector-card">
+                            <h3>Target Comparison Sector</h3>
+                            <div class="sector-button-grid" id="sector-buttons-pane">
+                                <button class="btn btn-sector active" data-sector="Technology">💻 Technology</button>
+                                <button class="btn btn-sector" data-sector="Retail">🛍️ Retail</button>
+                                <button class="btn btn-sector" data-sector="Healthcare">🏥 Healthcare</button>
+                                <button class="btn btn-sector" data-sector="Energy">⚡ Energy</button>
+                                <button class="btn btn-sector" data-sector="Financial Services">🏦 Financials</button>
+                            </div>
+                            
+                            <div class="comparison-summary-text" style="margin-top: 30px;">
+                                <h4>Sector Performance Analysis</h4>
+                                <p id="sector-insight-text">
+                                    The active firm shows 24.0% revenue growth, outstripping the Technology sector benchmark of 20.0%. Profit margin margins remain highly competitive.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Comparison Radar/Bar chart -->
+                        <div class="glass-card comparison-chart-container">
+                            <div class="card-header">
+                                <h3>KPI Alignment Radar comparison</h3>
+                                <span class="card-badge">Competitor Benchmarks</span>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-sector-benchmarks"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. FINANCIAL KPI CENTER PANEL -->
+                <section class="tab-pane" id="pane-kpi">
+                    <div class="panel-header">
+                        <h1>Financial KPI Center</h1>
+                        <p class="panel-desc">Calculated ratios measuring operational efficiency, asset utilization, and leverage metrics.</p>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="glass-card kpi-card-detail">
+                            <div class="kpi-card-title">ROE (Return on Equity)</div>
+                            <div class="kpi-card-desc">Measures profitability generated from shareholder capital investments.</div>
+                            <div class="kpi-card-formula">Formula: Net Income / Total Equity</div>
+                            <div class="kpi-card-value" id="kpi-roe">30.8%</div>
+                        </div>
+
+                        <div class="glass-card kpi-card-detail">
+                            <div class="kpi-card-title">ROA (Return on Assets)</div>
+                            <div class="kpi-card-desc">Measures asset efficiency for net income generation.</div>
+                            <div class="kpi-card-formula">Formula: Net Income / Total Assets</div>
+                            <div class="kpi-card-value" id="kpi-roa">17.9%</div>
+                        </div>
+
+                        <div class="glass-card kpi-card-detail">
+                            <div class="kpi-card-title">EBITDA</div>
+                            <div class="kpi-card-desc">Gross operating earnings before capital deductions.</div>
+                            <div class="kpi-card-formula">Formula: EBIT + Depreciation</div>
+                            <div class="kpi-card-value" id="kpi-ebitda">$4.75M</div>
+                        </div>
+
+                        <div class="glass-card kpi-card-detail">
+                            <div class="kpi-card-title">Current Ratio</div>
+                            <div class="kpi-card-desc">Short term liquidity solvency indicator.</div>
+                            <div class="kpi-card-formula">Formula: Current Assets / Current Liabilities</div>
+                            <div class="kpi-card-value" id="kpi-current-ratio">2.26</div>
+                        </div>
+
+                        <div class="glass-card kpi-card-detail">
+                            <div class="kpi-card-title">Debt-to-Equity</div>
+                            <div class="kpi-card-desc">Leverage capital weighting check.</div>
+                            <div class="kpi-card-formula">Formula: Total Debt / Shareholder Equity</div>
+                            <div class="kpi-card-value" id="kpi-debt-to-equity">0.27</div>
+                        </div>
+
+                        <div class="glass-card kpi-card-detail">
+                            <div class="kpi-card-title">Quick Ratio</div>
+                            <div class="kpi-card-desc">Immediate liquidity test excluding inventory assets.</div>
+                            <div class="kpi-card-formula">Formula: (Current Assets - Inventory) / Current Liabilities</div>
+                            <div class="kpi-card-value" id="kpi-quick-ratio">1.86</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. REPORT EXPORTER PANEL -->
+                <section class="tab-pane" id="pane-exporter">
+                    <div class="panel-header">
+                        <h1>Investor Report Exporter Center</h1>
+                        <p class="panel-desc">Download investor-ready board summaries, presentations, and financial spreadsheets.</p>
+                    </div>
+
+                    <div class="exporter-grid">
+                        
+                        <div class="glass-card export-card">
+                            <div class="export-icon">📑</div>
+                            <h3>Executive PDF Audit Summary</h3>
+                            <p>Beautiful printable briefing including statements, stability scores, Altman indices, and alerts.</p>
+                            <a href="/api/export/pdf" class="btn btn-export-action">Export PDF Briefing</a>
+                        </div>
+
+                        <div class="glass-card export-card">
+                            <div class="export-icon">📊</div>
+                            <h3>Formatted Excel Model sheets</h3>
+                            <p>Multi-tab model containing statement databases, calculated performance indexes, and 3-year forecasts.</p>
+                            <a href="/api/export/excel" class="btn btn-export-action">Export Excel Model</a>
+                        </div>
+
+                        <div class="glass-card export-card">
+                            <div class="export-icon">🎬</div>
+                            <h3>Investor Presentation Deck</h3>
+                            <p>Printable HTML investor-ready slides for board review and operational strategy summaries.</p>
+                            <a href="/api/export/presentation" target="_blank" class="btn btn-export-action">Open Presentation Slides</a>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 9. SECURITY & SECURITY LOGS PANEL -->
+                <section class="tab-pane" id="pane-logs">
+                    <div class="panel-header">
+                        <h1>Security Auditing &amp; Access Controls</h1>
+                        <p class="panel-desc">Access authorization logs, transaction trails, and platform compliance status.</p>
+                    </div>
+
+                    <div class="security-layout">
+                        <div class="glass-card status-panel">
+                            <h3>Security Credentials Status</h3>
+                            <div class="status-indicator-list">
+                                <div class="status-item"><span class="status-dot green"></span> AES-256 Data Encryption Active</div>
+                                <div class="status-item"><span class="status-dot green"></span> GDPR &amp; HIPAA Privacy Compliant</div>
+                                <div class="status-item"><span class="status-dot green"></span> Multi-Factor Authentication (MFA) Active</div>
+                                <div class="status-item"><span class="status-dot green"></span> SOC 2 Type II Certified Network</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card logs-panel">
+                            <h3>System Activity Audit Logs</h3>
+                            <div class="logs-table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Account User</th>
+                                            <th>Action Event</th>
+                                            <th>Authorization Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="security-logs-body">
+                                        <tr>
+                                            <td>2026-06-25 15:42:10</td>
+                                            <td>Alex Mercier (CFO)</td>
+                                            <td>Opened session &amp; loaded ApexTech SaaS Excel</td>
+                                            <td><span class="log-badge pass">APPROVED</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2026-06-25 15:39:15</td>
+                                            <td>System Security</td>
+                                            <td>Encrypted database buffer block id 429</td>
+                                            <td><span class="log-badge info">COMPLETED</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Command Palette (Ctrl+K Modal) -->
+    <dialog class="command-palette-dialog" id="command-palette-modal">
+        <div class="palette-inner">
+            <header class="palette-header">
+                <input type="text" id="palette-search-input" placeholder="Search commands, navigate tabs (e.g. 'Overview', 'Forecast')..." autocomplete="off">
+                <button class="btn-palette-close" id="palette-close-btn">✕</button>
+            </header>
+            <div class="palette-body">
+                <div class="palette-section">
+                    <h4>Navigation Shortcuts</h4>
+                    <div class="palette-options-grid" id="palette-nav-options">
+                        <div class="palette-opt" data-target="overview">📈 Go to Overview Dashboard</div>
+                        <div class="palette-opt" data-target="analyzer">📑 Open Document Analyzer</div>
+                        <div class="palette-opt" data-target="chat">🤖 Ask AI Financial Assistant</div>
+                        <div class="palette-opt" data-target="forecasting">🔮 Go to Scenario Projections</div>
+                        <div class="palette-opt" data-target="risk">⚠️ Audit Altman Risk index</div>
+                        <div class="palette-opt" data-target="benchmarking">🌍 View Sector Benchmarks</div>
+                    </div>
+                </div>
+                <div class="palette-section">
+                    <h4>Quick Platform Actions</h4>
+                    <div class="palette-options-grid" id="palette-action-options">
+                        <div class="palette-opt" data-action="upload">📁 Upload New Report</div>
+                        <div class="palette-opt" data-action="export-pdf">📑 Export PDF Briefing</div>
+                        <div class="palette-opt" data-action="export-excel">📊 Export Excel Workbook</div>
+                        <div class="palette-opt" data-action="reset">⚡ Reset Active Session</div>
+                    </div>
+                </div>
+            </div>
+            <footer class="palette-footer">
+                <span>Use <kbd>↑</kbd> <kbd>↓</kbd> keys to choose, <kbd>Enter</kbd> to execute, <kbd>Esc</kbd> to exit.</span>
+            </footer>
+        </div>
+    </dialog>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

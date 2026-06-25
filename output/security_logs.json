@@ -1,0 +1,32 @@
+[
+  {
+    "timestamp": "2026-06-25 22:28:27",
+    "user": "chandhini@gmail.com",
+    "event": "User Session Logout",
+    "status": "COMPLETED"
+  },
+  {
+    "timestamp": "2026-06-25 22:22:16",
+    "user": "chandhini@gmail.com",
+    "event": "Successful User Login",
+    "status": "SUCCESS"
+  },
+  {
+    "timestamp": "2026-06-25 22:21:46",
+    "user": "chandhini@gmail.com",
+    "event": "New User Registration",
+    "status": "SUCCESS"
+  },
+  {
+    "timestamp": "2026-06-25 21:56:02",
+    "user": "cfo@antigravity.ai",
+    "event": "Successful User Login",
+    "status": "SUCCESS"
+  },
+  {
+    "timestamp": "2026-06-25 21:53:47",
+    "user": "cfo@antigravity.ai",
+    "event": "Successful User Login",
+    "status": "SUCCESS"
+  }
+]
